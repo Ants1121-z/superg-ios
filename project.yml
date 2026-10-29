@@ -1,0 +1,35 @@
+# XcodeGen spec — generate Xcode project on Mac:
+#   brew install xcodegen && xcodegen generate
+name: SuperG
+options:
+  bundleIdPrefix: com.superg
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  BASE_SDK: iphoneos
+  SWIFT_VERSION: "5.9"
+packages:
+  SuperGPersonalAPI:
+    path: .
+targets:
+  SuperG:
+    type: application
+    platform: iOS
+    sources:
+      - path: SuperG
+        excludes:
+          - Resources/Info.plist
+          - Resources/Assets.xcassets
+    resources:
+      - path: SuperG/Resources/Assets.xcassets
+    dependencies:
+      - package: SuperGPersonalAPI
+        product: SuperGPersonalAPI
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.superg.app
+      INFOPLIST_FILE: SuperG/Resources/Info.plist
+      TARGETED_DEVICE_FAMILY: "1,2"
+      CURRENT_PROJECT_VERSION: 1
+      MARKETING_VERSION: "0.1.0"
+      GENERATE_INFOPLIST_FILE: false

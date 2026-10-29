@@ -1,0 +1,16 @@
+.DS_Store
+.swiftpm/
+.build/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
+.env
+**/connect-personal-api-key
+**/connect-personal-api-bearer-token.json
+
+# XcodeGen / Xcode
+SuperG.xcodeproj/
+SuperG.xcworkspace/
+xcuserdata/
+*.xcuserstate
+DerivedData/
