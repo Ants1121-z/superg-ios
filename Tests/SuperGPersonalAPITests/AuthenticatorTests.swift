@@ -1,4 +1,4 @@
-import XCTest
+﻿import XCTest
 @testable import SuperGPersonalAPI
 
 final class AuthenticatorTests: XCTestCase {
@@ -104,11 +104,12 @@ final class AuthenticatorTests: XCTestCase {
             return .init(statusCode: 401, headers: [:], body: Data())
         }
 
-        var unauthorizedFired = false
+        final class Flag: @unchecked Sendable { var value = false }
+        let unauthorizedFired = Flag()
         let client = try PersonalAPIClient(
             bearer: bearer,
             session: session,
-            onUnauthorized: { unauthorizedFired = true }
+            onUnauthorized: { unauthorizedFired.value = true }
         )
         do {
             _ = try await client.dailySleep(date: "2026-10-29")
@@ -116,7 +117,7 @@ final class AuthenticatorTests: XCTestCase {
         } catch let err as PersonalAPIError {
             XCTAssertEqual(err, .tokenExpiredNeedsReauth)
         }
-        XCTAssertTrue(unauthorizedFired)
+        XCTAssertTrue(unauthorizedFired.value)
     }
 }
 
@@ -128,3 +129,4 @@ private extension Data {
             .replacingOccurrences(of: "=", with: "")
     }
 }
+
